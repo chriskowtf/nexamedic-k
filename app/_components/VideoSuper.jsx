@@ -28,7 +28,7 @@ function VideoModel() {
   const sceneRef = useRef(null);
   const { viewport } = useThree();
   const [gsapReady, setGsapReady] = useState(false);
-
+  document.querySelector('#contact-video a').style.borderRadius = '0px 25px 25px 0px'
   useEffect(() => {
     const initGsap = async () => {
       if (typeof window === "undefined") return;
@@ -119,12 +119,37 @@ function VideoModel() {
                 action.timeScale = 1.5;
                 action.paused = false;
                 action.play();
-                gsap.to('.home-reel-video', { duration: .8, top: 280 }, "<")
+                gsap.to('.home-reel-video', { duration: .8, top: 280, left: '50%' }, "<+0.2")
+
+                //                <div
+                //   style={{
+                //     width: "100vw",
+                //     height: "100vh",
+                //     position: "absolute",
+                //     top: `-309px`,
+                //     left: `52%`,
+                //     transform: "translateX(-50%)",
+                //     zIndex: 100,
+                //   }}
+                //   className="home-reel-video"
+                // >
+                //   style={{
+                //     width: "100vw",
+                //     height: "100vh",
+                //     position: "absolute",
+                //     top: `-280px`,
+                //     left: `50%`,
+                //     transform: "translateX(-50%)",
+                //     zIndex: 100,
+                //   }}
+                //   className="home-reel-video"
+                // >
               }
 
               if (sceneRef.current) {
                 gsapModule.default.to(sceneRef.current.position, {
                   duration: 1,
+                  z: 2,
                   ease: "power2.out",
                   onComplete() {
                     const btnElement = document.getElementById(
@@ -158,13 +183,13 @@ function VideoModel() {
                 action.timeScale = -1.5;
                 action.paused = false;
                 action.play();
-                gsap.to('.home-reel-video', { duration: .8, top: -280 }, ">-1.2")
+                gsap.to('.home-reel-video', { duration: .8, top: -309, left: '52.05%' }, ">-1.2")
 
               }
 
               if (sceneRef.current) {
                 gsapModule.default.to(sceneRef.current.position, {
-                  z: 2,
+                  z: 8,
                   duration: 1,
                   ease: "power2.inOut",
                 });
@@ -193,13 +218,13 @@ function VideoModel() {
                 action.timeScale = -1.5;
                 action.paused = false;
                 action.play();
-                gsap.to('.home-reel-video', { duration: .8, top: -280 }, ">-1.2")
+                gsap.to('.home-reel-video', { duration: .8, top: -309, left: '52.05%' }, ">-1.2")
 
               }
 
               if (sceneRef.current) {
                 gsapModule.default.to(sceneRef.current.position, {
-                  z: 2,
+                  z: 8,
                   duration: 1,
                   ease: "power2.inOut",
                 });
@@ -253,7 +278,7 @@ function VideoModel() {
 
   if (!gltf) return null;
 
-  return <primitive ref={sceneRef} object={gltf.scene} position={[0, -1, 2]} />;
+  return <primitive ref={sceneRef} object={gltf.scene} position={[0, -1, 8]} />;
 }
 
 function ThreeSceneComponent({ play }) {
@@ -413,13 +438,14 @@ export function VideoSuper() {
         width: "100vw",
         height: "100vh",
         position: "absolute",
-        top: `-280px`,
-        left: `50%`,
+        top: `-309px`,
+        left: `52.05%`,
         transform: "translateX(-50%)",
         zIndex: 100,
       }}
       className="home-reel-video"
     >
+
       <button
         id="home-reel-video-watch-btn"
         aria-label="Watch reel button"

@@ -103,7 +103,7 @@ export default function CompanyIntro({ data }) {
           <VideoSuper className="videoScrubCanvas"></VideoSuper>
           <div
             id="contact-video"
-            className="relative hidden items-end pb-4 xl:flex"
+            className="relative hidden items-end pb-4 xl:flex" style={{ zIndex: '999' }}
           >
             <LinkButton className={"flex items-center gap-2 text-xs"}>
               <span className="relative z-20">{data?.cta?.text}</span>
