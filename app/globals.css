@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@theme {
+  --breakpoint-xs: 480px;
+  --color-primary: #34855b;
+  --color-background: #f6f2fb;
+  --color-gray-background: #eae7f2;
+  --color-gray-secondary: #c4c4c4;
+  --color-product-background: #d9d9d9;
+  --color-blackish: #1e1e1e;
+  --color-darkblue: #1c3141;
+}
+body {
+  scroll-behavior: auto; /* Let Lenis control it */
+  overflow: hidden; /* Optional: to avoid double scroll */
+}
+.markdown-content ul {
+  list-style-type: disc !important;
+  margin-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.swiper-wrapper {
+  transition-timing-function: linear !important;
+  align-items: center !important;
+}
+.swiper-button-prev,
+.swiper-button-next {
+  color: #2f855a !important; /* your custom green */
+  bottom: 10px !important;
+  top: auto !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+/* Replace navigation icon with custom icons arrows */
+.swiper-button-prev,
+.swiper-button-next {
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-color: transparent !important;
+  width: 30px !important;
+  height: 30px !important;
+  top: auto !important;
+  bottom: 10px !important;
+  color: transparent !important; /* hides default arrow icon */
+}
+
+.swiper-button-prev {
+  background-image: url("/icons/left-arrow.svg");
+  left: 50px !important;
+  z-index: 999 !important;
+}
+
+.swiper-button-next {
+  background-image: url("/icons/right-arrow.svg");
+  right: 50px !important;
+  z-index: 999 !important;
+}
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  transition: all 0.3s ease-in-out;
+  transform: translateX(10px);
+}
+/* swiper pagination dots */
+.swiper-pagination {
+  bottom: 10px !important;
+}
+
+/* Swiper pagination base style */
+.swiper-pagination-bullet {
+  background-color: #d4d4d4 !important; /* light gray for inactive */
+  opacity: 1 !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 6px !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.3s ease !important;
+}
+
+/* Active bullet */
+.swiper-pagination-bullet-active {
+  background-color: #2f855a !important; /* your custom green */
+}
+
+/* hover underline */
+.underline-hover::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 2px;
+  width: 0%;
+  background-color: currentColor;
+  transition:
+    width 0.4s ease,
+    left 0.4s ease;
+  transform: translateX(-50%);
+}
+
+.underline-hover:hover::after {
+  width: 100%;
+  left: 50%;
+}
+
+.dash-hover {
+  position: relative;
+  display: inline-block;
+  padding-left: 24px; /* space for the dash */
+}
+
+.dash-hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 5px;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+
+.dash-hover:hover::before {
+  width: 42px; /* Length of the dash */
+}
+
+.dash-hover-mini {
+  position: relative;
+  display: inline-block;
+  padding-left: 24px; /* space for the dash */
+}
+
+.dash-hover-mini::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 5px;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+
+.dash-hover-mini:hover::before {
+  width: 30px; /* Length of the dash */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.no-scrollbar:hover::-webkit-scrollbar {
+  display: block;
+}
+.no-scrollbar::-webkit-scrollbar-thumb {
+  width: 2px;
+  background-color: #9c9c9c;
+  border-radius: 50px;
+}
+.no-scrollbar::-webkit-scrollbar-track {
+  width: 2px;
+  background-color: #ffffff;
+  border-radius: 50px;
+}
+
+.button-hover {
+  position: relative;
+  overflow: hidden;
+}
+.button-hover::before {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #ddaa97;
+  border-radius: 6px;
+  transition: all 1s;
+}
+.button-hover:hover::before {
+  width: 100%;
+}
+/* response */
+@media (max-width: 480px) {
+  .swiper-button-prev,
+  .swiper-button-next {
+    display: none !important;
+  }
+  /* swiper pagination dots */
+  .swiper-pagination {
+    bottom: 50px !important;
+  }
+  /* news page swiper pagination dots */
+  .news .swiper-pagination {
+    bottom: 0px !important;
+    z-index: 999 !important;
+  }
+}
+
+.mask-image {
+  -webkit-mask-image: url("/cut-img.png");
+  mask-image: url("/cut-img.png");
+
+  -webkit-mask-size: 100% 100%; /* stretch to fit */
+  mask-size: 100% 100%;
+
+  mask-repeat: no-repeat;
+  mask-position: left;
+
+  /* Optional: Smooth edges */
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
+
+#home-reel-video-watch-btn {
+  border: navajowhite;
+  cursor: pointer;
+  position: absolute;
+  left: calc(50% - 4.7em);
+  top: calc(50% - 3em);
+  width: 9.4em;
+  height: 6em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 22.5em;
+  z-index: 2;
+}
+
+#home-reel-video-watch-btn-base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 22.5em;
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+#home-reel-video-watch-btn-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #34855b;
+  transform: scale3d(1, 0, 1);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.1, 1);
+  z-index: -2;
+}
+
+#home-reel-video-watch-btn:hover #home-reel-video-watch-btn-base {
+  transition: background 0.1s 0.3s cubic-bezier(0.4, 0, 0.1, 1);
+  background: #34855b;
+}
+
+#home-reel-video-watch-btn:hover #home-reel-video-watch-btn-background {
+  transform: scaleZ(1);
+}
+
+#home-reel-video-watch-btn-svg {
+  position: relative;
+  z-index: 2;
+}
+
+#home-reel-video-watch-btn:hover path {
+  fill: white;
+}
